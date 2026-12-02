@@ -1,0 +1,291 @@
+
+/* Animator + Neon Kaleidoscope Studio */
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: system-ui, sans-serif;
+}
+
+.app {
+  display: flex;
+  width: 100vw;
+  height: 100vh;
+  background: #0b1020;
+  color: #e4eaff;
+  font-size: 13px;
+}
+
+/* Code panel */
+
+.code-col {
+  width: 42%;
+  min-width: 280px;
+  max-width: 720px;
+  flex-shrink: 0;
+  display: flex;
+  background: #101225;
+  border-right: 1px solid #34395b;
+}
+
+.app.code-hidden .code-col {
+  display: none;
+}
+
+.code-panel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+}
+
+.code-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  background: #1b1d3c;
+  border-bottom: 1px solid #34395b;
+}
+
+.code-title {
+  font-family: Georgia, serif;
+  font-size: 17px;
+  color: #e8ddba;
+}
+
+.icon-btn {
+  background: #292e50;
+  border: 1px solid #50597f;
+  color: #dce8ff;
+  cursor: pointer;
+  border-radius: 5px;
+  padding: 5px 9px;
+}
+
+.icon-btn:hover {
+  background: #3b446d;
+}
+
+.code-editor-wrap {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  position: relative;
+}
+
+.code-editor {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  overflow: hidden;
+  background: #0d0d1a;
+}
+
+.code-editor .cm-editor {
+  width: 100%;
+  height: 100%;
+}
+
+/* Built-in reference */
+
+.reference {
+  margin: 7px 10px;
+  border: 1px solid #34395b;
+  border-radius: 5px;
+  overflow: hidden;
+  background: #101328;
+}
+
+.reference-summary {
+  padding: 7px 10px;
+  cursor: pointer;
+  color: #bac3df;
+}
+
+.reference-body {
+  padding: 7px 12px;
+  border-top: 1px solid #34395b;
+}
+
+.reference-group {
+  margin-bottom: 10px;
+}
+
+.reference-group-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: #a2aaf7;
+}
+
+.reference-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.reference-sig {
+  font-size: 11px;
+  color: #80e3e7;
+}
+
+.reference-desc {
+  font-size: 11px;
+  color: #a2adc4;
+}
+
+/* Animation area */
+
+.canvas-area {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  container-type: size;
+  background: radial-gradient(
+    ellipse at center,
+    #1b2140,
+    #080a15 70%
+  );
+}
+
+.studio-bar {
+  flex: 0 0 auto;
+  padding: 12px 14px;
+  background: #11162c;
+  border-bottom: 1px solid #3e4769;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.studio-heading,
+.controls,
+.effects {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+
+.studio-title {
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: .13em;
+  color: #baffd8;
+}
+
+.studio-caption {
+  font-size: 11px;
+  color: #95a5c9;
+}
+
+/* Sliders and menus */
+
+.controls label,
+.effects label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+}
+
+.controls input[type="range"] {
+  width: 94px;
+  accent-color: #7debcf;
+}
+
+.controls select,
+.effects select,
+.controls button {
+  padding: 5px 8px;
+  background: #282d4d;
+  border: 1px solid #545f8d;
+  border-radius: 5px;
+  color: #e6edff;
+  font-size: 12px;
+}
+
+.controls button {
+  cursor: pointer;
+}
+
+.controls button:hover {
+  background: #3a4770;
+}
+
+.effects {
+  border-top: 1px solid #2d3652;
+  padding-top: 9px;
+}
+
+.effects select {
+  border-color: #5a96a5;
+}
+
+/* Canvas and messages */
+
+.canvas-area .canvas {
+  display: block;
+  flex: 0 1 auto;
+  min-height: 0;
+  width: min(100cqw, 65cqh);
+  height: min(100cqw, 65cqh);
+  margin: auto;
+}
+
+.output {
+  flex: 0 0 auto;
+  max-height: 100px;
+  width: 100%;
+  overflow: auto;
+  padding: 8px 14px;
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 11px;
+  color: #c4d2ec;
+  white-space: pre-wrap;
+  border-top: 1px solid #323c58;
+  background: #0c1122;
+}
+
+.reveal-code {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 10;
+}
+
+@media (max-width: 900px) {
+  .code-col {
+    width: 39%;
+    min-width: 230px;
+  }
+
+  .studio-bar {
+    padding: 8px;
+  }
+
+  .controls,
+  .effects {
+    gap: 6px;
+  }
+
+  .canvas-area .canvas {
+    width: min(100cqw, 58cqh);
+    height: min(100cqw, 58cqh);
+  }
+}
